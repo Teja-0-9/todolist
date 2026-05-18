@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TO-DO lIST</title>
+</head>
+<body>
+  <div class="container">
+    <div class="input">
+      <input type="text" id="todo"placeholder="Enter your task">
+      <button id="addbtn"><strong>+</strong></button>
+       <ul id="list"></ul>
+    </div>
+  </div>
+  <script>
+      const input=document.getElementById("todo");
+      const addbtn=document.getElementById("addbtn");
+      const list=document.getElementById("list");
+
+          const savedTodos = JSON.parse(localStorage.getItem('todos')) || [];
+    savedTodos.forEach(text => addto(text));
+
+      addbtn.addEventListener("click",()=>{
+        const text=input.value.trim();
+        if(text===""){
+          alert("Please enter a task");
+          return;
+        }
+        addto(text);
+        savelocalstorage();
+        input.value="";
+      });
+      function addto(text){
+        const li=document.createElement("li");
+        li.textContent=text;
+        const deletebtn=document.createElement("button");
+        deletebtn.innerHTML="*";
+        deletebtn.addEventListener("click",(e)=>{
+          e.stopPropagation();
+          li.remove();
+          savelocalstorage();
+        });
+        li.addEventListener("click",()=>{
+          li.classList.toggle('completed');
+          savelocalstorage();
+        });
+
+        li.appendChild(deletebtn);
+        list.appendChild(li);
+      }
+      function savelocalstorage(){
+        const todos=[];
+        const alltasks=document.querySelectorAll("#list li");
+        alltasks.forEach(li=>{
+          let text=li.firstChild.textContent.trim();
+          todos.push(text);
+        });
+        localStorage.setItem('todos',JSON.stringify(todos));
+      }
+        </script>
+</body>
+</html>

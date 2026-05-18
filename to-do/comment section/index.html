@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment Section</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container card">
+        <h1 class="title">Comment Section</h1>
+
+        <div class="input-row">
+            <input type="text" id="addcomme" placeholder="Write a comment..." aria-label="Write a comment">
+            <button class="btn" id="addBtn" title="Add comment"><i class="fa fa-plus"></i></button>
+        </div>
+
+        <ul id="comments" class="comment-list" aria-live="polite"></ul>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

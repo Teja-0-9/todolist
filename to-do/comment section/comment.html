@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comment Section</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 50px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    .comment {
+      background: #e8e8e8;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+      position: relative;
+    }
+    .delete-btn {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      background: crimson;
+      color: white;
+      border: none;
+      padding: 3px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Comment Section</h2>
+    <textarea id="commentInput" rows="3" placeholder="Write a comment..."></textarea><br>
+    <button id="addCommentBtn">Add Comment</button>
+    <div id="commentList"></div>
+  </div>
+
+  <script>
+    const input = document.getElementById('commentInput');
+    const addBtn = document.getElementById('addCommentBtn');
+    const list = document.getElementById('commentList');
+
+    addBtn.addEventListener('click', () => {
+      const text = input.value.trim();
+      if (text === '') return alert('Please write something!');
+
+      const comment = document.createElement('div');
+      comment.classList.add('comment');
+      comment.setAttribute('data-text', text);
+      
+      const p = document.createElement('p');
+      p.textContent = text;
+
+      const delBtn = document.createElement('button');
+      delBtn.textContent = 'X';
+      delBtn.classList.add('delete-btn');
+
+      delBtn.addEventListener('click', () => {
+        // Using removeChild
+        list.removeChild(comment);
+      });
+
+      comment.appendChild(p);
+      comment.appendChild(delBtn);
+      list.appendChild(comment);
+
+      console.log(comment.getAttribute('data-text')); // Example of getAttribute
+
+      input.value = '';
+    });
+  </script>
+</body>
+</html>
